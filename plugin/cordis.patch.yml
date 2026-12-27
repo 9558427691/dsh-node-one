@@ -1,0 +1,10 @@
+- insert:
+    - id: node-one
+      name: dsh-node-one
+      config:
+        sourceDir: ''
+        auto: true
+        pollMs: 3000
+        debounceMs: 1500
+        maxFileBytes: 16777216
+        ignore: []

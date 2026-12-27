@@ -1,0 +1,42 @@
+{
+  "name": "dsh-node-one",
+  "version": "1.5.0",
+  "description": "Node One (节点一代) role-method skill with automatic immutable generation snapshots, explicit development checkpoints, optional verification-command evidence, hash-verified restore, an independent multi-model code reviewer, a development-console dashboard, and a beginner-mentor skill with a plain-language guide tool. 1.5.0 adds auto-activation (agent/created injection + startup followup) and a write gate: direct tool writes into the method node are denied, foreign changes are quarantined, and only node_one_propose/evaluate-approved proposals self-iterate. Open-source build: plaintext payload.cjs; optional AES-256-GCM sealed payload via seal.mjs with the key kept outside the package.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "node-one",
+    "methodology",
+    "checkpoint",
+    "code-review",
+    "snapshot"
+  ],
+  "author": {
+    "name": "张程",
+    "email": "1697248559@qq.com"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "payload.cjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
