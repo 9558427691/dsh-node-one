@@ -1,0 +1,15 @@
+{
+  "name": "dsh-node-one-repo",
+  "version": "1.5.1",
+  "private": true,
+  "description": "节点一代（NODE-01）开源仓库：DeepSeek Harness 插件位于 plugin/ 子目录（dsh.bundle 声明见 plugin/package.json），方法文档在 方法包/。开源 MIT（代码）+ CC BY 4.0（文档）。作者：张程",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "node-one",
+    "methodology",
+    "checkpoint",
+    "code-review"
+  ],
+  "license": "MIT"
+}
