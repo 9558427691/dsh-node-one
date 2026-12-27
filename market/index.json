@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "节点一代 · dsh-node-one 官方索引",
+    "en": "Node One · dsh-node-one index"
+  },
+  "description": {
+    "zh": "节点一代（NODE-01）角色方法与开发闭环 DeepSeek Harness 插件索引（Gitee 源，国内直连）。",
+    "en": "Node One (NODE-01) role-method plugin index for DeepSeek Harness, served from Gitee."
+  },
+  "metadata": {
+    "categories": {
+      "workflow": {
+        "title": {
+          "zh": "工作流与协作",
+          "en": "Workflow"
+        }
+      },
+      "development": {
+        "title": {
+          "zh": "开发与运维",
+          "en": "Development"
+        }
+      },
+      "skills": {
+        "title": {
+          "zh": "技能",
+          "en": "Skills"
+        }
+      }
+    },
+    "sortKeys": {
+      "publishedTimestamp": {
+        "title": {
+          "zh": "最近发布",
+          "en": "Recently published"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-node-one",
+      "title": {
+        "zh": "节点一代（NODE-01）",
+        "en": "Node One (NODE-01)"
+      },
+      "description": {
+        "zh": "节点一代（NODE-01）角色方法与开发闭环插件：方法节点自动代际备份、开发检查点与真实验证证据、独立多模型评审、写入门禁（评估→自我迭代）与打开即用自动激活。",
+        "en": "Node One role-method plugin for DeepSeek Harness: generation snapshots, dev checkpoints with real verification, independent multi-model review, a write gate and auto-activation."
+      },
+      "homepage": "https://gitee.com/zc200129/dsh-node-one",
+      "repository": {
+        "url": "https://gitee.com/zc200129/dsh-node-one",
+        "directory": "plugin"
+      },
+      "metadata": {
+        "category": "workflow",
+        "keywords": [
+          "dsh-plugin",
+          "node-one",
+          "methodology",
+          "checkpoint",
+          "code-review"
+        ],
+        "labels": [],
+        "sortKeys": {
+          "publishedTimestamp": 1798372541
+        }
+      },
+      "versions": [
+        {
+          "version": "1.5.1",
+          "publishTimestamp": 1798372541,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/zc200129/dsh-node-one",
+            "commit": "aa1e22c08d0b420fb8bfaf108e15171aed244320",
+            "path": "plugin"
+          }
+        }
+      ]
+    }
+  ]
+}
