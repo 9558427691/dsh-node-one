@@ -1619,7 +1619,7 @@ const { DEV_DEFAULTS, createDevRuntime, renderCheckpoint, renderCheckpointHistor
 const name = 'dsh-node-one'
 const inject = ['tools', 'skills']
 
-const VERSION = '1.5.0'
+const VERSION = '1.5.1'
 const STORE_SCHEMA = 'node-one-store@1'
 const MANIFEST_SCHEMA = 'node-one-manifest@1'
 const DEFAULT_IGNORE = ['node_modules', '.git', '.hg', '.svn', '.DS_Store', 'Thumbs.db']

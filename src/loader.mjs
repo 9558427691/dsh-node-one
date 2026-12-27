@@ -1,4 +1,4 @@
-// dsh-node-one loader v1.5.0 — dual mode: sealed payload.enc (AES-256-GCM) if present,
+// dsh-node-one loader v1.5.1 — dual mode: sealed payload.enc (AES-256-GCM) if present,
 // otherwise plaintext payload.cjs (open-source build). No plugin logic lives here.
 // Sealed key file: process.env.DSH_NODE_ONE_KEY_FILE or %DSH_HOME%\keys\dsh-node-one.key
 import { readFileSync, existsSync } from 'node:fs'
