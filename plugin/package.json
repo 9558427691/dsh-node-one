@@ -1,7 +1,7 @@
 {
   "name": "dsh-node-one",
-  "version": "1.5.1",
-  "description": "节点一代（NODE-01）角色方法与开发闭环 DeepSeek Harness 插件：方法节点自动代际备份、开发检查点与真实验证证据、独立多模型评审、写入门禁（评估→自我迭代）与打开即用自动激活。Node One role-method plugin for DeepSeek Harness: generation snapshots, dev checkpoints with real verification, independent multi-model review, a write gate and auto-activation.",
+  "version": "1.8.0",
+  "description": "Node One with integrated research, reflection and answer tools for DeepSeek Harness",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
@@ -28,10 +28,16 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md",
+    "docs/*.md",
+    "lab/*.js",
+    "lab/package.json",
+    "lab/learning/*.js",
+    "lab/learning/seed.json"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.4",
+    "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1",
     "node": ">=20"
   },
   "dsh": {

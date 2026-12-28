@@ -1,0 +1,11 @@
+{
+  "name":"dsh-node-one-lab",
+  "version":"1.2.0-alpha.3",
+  "private":true,
+  "description":"节点一代实验室 · 问题所有权、方法选择、证据与能力演进",
+  "type":"module",
+  "exports":{".":"./index.js","./ledger":"./ledger.js","./execute":"./learning/connect.js"},
+  "engines":{"node":">=20","dsh":"^0.3.0-rc.4 || ^0.4.0-rc.1"},
+  "dsh":{"bundle":{"patch":"./cordis.patch.yml"}},
+  "scripts":{"test":"node --test"}
+}

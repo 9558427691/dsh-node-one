@@ -1,0 +1,137 @@
+{
+  "browser": "143.0.7499.0",
+  "records": {
+    "first-old": {
+      "row": {
+        "caseId": "first-old",
+        "expected": false,
+        "facts": {
+          "target": true,
+          "progress": false
+        },
+        "evidence": "frames.json#first-old"
+      },
+      "t1": 0,
+      "t2": 0,
+      "paused": true,
+      "frames": [
+        0
+      ],
+      "fromId": "big-buck-bunny",
+      "target": "#/watch/sintel",
+      "manual": false
+    },
+    "first-fixed": {
+      "row": {
+        "caseId": "first-fixed",
+        "expected": true,
+        "facts": {
+          "target": true,
+          "progress": true
+        },
+        "evidence": "frames.json#first-fixed"
+      },
+      "t1": 0.630765,
+      "t2": 1.607597,
+      "paused": false,
+      "frames": [
+        0.266667,
+        0.333333,
+        0.4,
+        0.466667,
+        0.533333,
+        0.6,
+        0.666667,
+        0.733333,
+        0.8,
+        0.866667,
+        0.933333,
+        1,
+        1.066667,
+        1.133333,
+        1.2,
+        1.266667,
+        1.333333,
+        1.4,
+        1.466667,
+        1.533333
+      ],
+      "fromId": "big-buck-bunny",
+      "target": "#/watch/sintel",
+      "manual": false
+    },
+    "second-old": {
+      "row": {
+        "caseId": "second-old",
+        "expected": false,
+        "facts": {
+          "target": true,
+          "progress": false
+        },
+        "evidence": "frames.json#second-old"
+      },
+      "t1": 0,
+      "t2": 0,
+      "paused": true,
+      "frames": [
+        0
+      ],
+      "fromId": "sintel",
+      "target": "#/watch/big-buck-bunny",
+      "manual": true
+    },
+    "second-fixed": {
+      "row": {
+        "caseId": "second-fixed",
+        "expected": true,
+        "facts": {
+          "target": true,
+          "progress": true
+        },
+        "evidence": "frames.json#second-fixed"
+      },
+      "t1": 0.80625,
+      "t2": 1.775898,
+      "paused": false,
+      "frames": [
+        0.4,
+        0.44,
+        0.48,
+        0.52,
+        0.56,
+        0.6,
+        0.64,
+        0.68,
+        0.72,
+        0.8,
+        0.84,
+        0.88,
+        0.92,
+        0.96,
+        1,
+        1.04,
+        1.08,
+        1.12,
+        1.16,
+        1.2,
+        1.24,
+        1.28,
+        1.32,
+        1.36,
+        1.4,
+        1.44,
+        1.48,
+        1.52,
+        1.56,
+        1.6,
+        1.64,
+        1.68,
+        1.72,
+        1.76
+      ],
+      "fromId": "sintel",
+      "target": "#/watch/big-buck-bunny",
+      "manual": true
+    }
+  }
+}

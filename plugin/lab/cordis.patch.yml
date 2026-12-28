@@ -1,0 +1,10 @@
+- insert:
+    - id: node-one-lab
+      name: dsh-node-one-lab
+      config:
+        workspace: ''
+        lineage: ''
+        project: ''
+        revision: ''
+        answerPolicy: true
+        allowPublicSearch: false

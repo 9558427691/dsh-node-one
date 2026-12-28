@@ -1,0 +1,4 @@
+.lab-data/
+config.json
+*.tmp
+*.local.html

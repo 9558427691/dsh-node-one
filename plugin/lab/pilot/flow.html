@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节点一代实验室 · 交接台</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#182f30;--teal:#006b63;--edge:#d7ddd6;color:var(--ink);background:var(--paper);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0}header{background:#123b39;color:#fff}header>div,main{max-width:1180px;margin:auto;padding:28px 5%}
+header>div{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}header b{font-weight:600;font-size:19px}
+small,.mono{font:12px/1.6 ui-monospace,monospace;letter-spacing:.06em}header small{display:block;color:#a9d6c9}
+h1{font-size:clamp(25px,4vw,40px);line-height:1.35;margin:.4em 0}h2{font-size:17px;margin:1.2em 0 .4em}
+p{margin:.5em 0;color:#47605d}button,input,.button{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:7px;background:white;padding:.45em .9em;cursor:pointer}
+label.button{background:#dbf0db;color:#123b39;border:0;position:relative}label:focus-within,button:focus-visible{outline:3px solid #eea85d}label input{opacity:0;position:absolute;inset:0;width:100%;overflow:hidden;padding:0}
+button[aria-pressed=true]{background:var(--teal);color:white}input[type=search]{min-width:0;flex:1;cursor:text}nav{display:flex;gap:7px;flex-wrap:wrap;margin:24px 0 16px}
+.card{background:white;border:1px solid var(--edge);border-radius:12px;padding:18px 22px;margin:12px 0;overflow-wrap:anywhere}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}.tag{color:var(--teal);background:#ebf5ef;padding:.2em .55em;border-radius:4px}
+h3{font-size:18px;margin:.6em 0 .25em}summary{cursor:pointer;color:var(--teal)}pre{font:13px/1.7 monospace;white-space:pre-wrap;background:#f3f6f2;padding:14px;border-radius:6px;overflow-wrap:anywhere}
+#notice{padding:12px 16px;background:#fff0d8;border-left:3px solid #ba771f;margin:18px 0;color:#704907}
+dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;margin:12px 0}dt{color:#47605d}dd{margin:0}footer{border-top:1px solid var(--edge);padding:15px 0;color:#47605d}
+@media print{nav,header label,button{display:none}.card{break-inside:avoid}}@media(max-width:550px){dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:8px}input[type=search]{flex-basis:100%}}
+</style>
+<header><div><b>节点一代实验室<small>NODE ONE LAB　/　1.1　·　ALPHA</small></b><label class="button">打开本地记录<input type="file" id="file" accept=".json"></label></div></header>
+<main>
+<div id="meta" class="mono"></div>
+<h1 id="title">一条预测，两个问题</h1>
+<p id="desc">预测有没有被推翻？提出这个预测的方法，有没有帮我们做出更好的决定？</p>
+<div id="notice" role="status"></div>
+<div id="intro">
+<section class="card">
+<div class="bar"><b>流光　/　自动连播</b><span class="tag">设计示例 · 尚未观察</span></div>
+<h3>关闭开关后，影片结束时没有跳转。这能证明开关生效吗？</h3>
+<dl><dt>竞争解释</dt><dd>播放列表里可能没有下一集。即便选择了自动连播，浏览器也可能限制播放。</dd>
+<dt>最小对照</dt><dd>固定一部有后续的影片。分别保存开和关，刷新、播完，分开记录导航和下一片的播放进度。</dd>
+<dt>方法的代价</dt><dd>对比只查看设置值与实际走完流程两种做法，分别记录漏掉的行为和新增时间。</dd>
+<dt>何时停手</dt><dd>当前只设计。没有实测记录，不能判定播放器行为或方法优劣。</dd></dl></section>
+<h2>交接给下一位执行者</h2><p>打开实验室台账 ledger-v2.json 或 CLI 的 status 输出，查看问题、待验项、方法与角色。也可由 CLI 生成带数据的单页快照。页面只在本地处理，不修改台账。</p>
+</div>
+<div id="view" hidden><nav id="nav"></nav><section id="cards"></section></div>
+<footer>只读视图　·　操作身份和外部观察由参与者声明　·　历史结论仅覆盖当时范围</footer>
+</main>
+<script>
+const initial={"ok":true,"seq":4,"mode":"planning","current":"local:paired-1","treeHash":null,"advisory":null,"skipped":null,"identity":"self_reported","legacySnapshot":false,"items":[{"id":"G1","kind":"gap","owner":"Codex","status":"PROPOSED","title":"导航通过却没有起播，需对照重放和未见保留任务验证","scope":"播放器验收","evidence":"上一轮流光 plain-before.log","linked":null,"created":{"actor":"Codex","at":"2026-12-28T12:35:15.198Z","checkpoint":"local:paired-1","treeHash":null},"skillId":"K1","instruction":"查看技能 K1 的版本与待办。"},{"id":"R1","kind":"study","status":"PLANNED","owner":"Codex","scope":"播放器验收","title":"导航通过却没有起播，需对照重放和未见保留任务验证","linked":"G1","needs":["verification","comparison","holdout"],"total":7030,"matched":567,"shortlist":[{"name":"dsh-evolution-lab","version":"0.3.1","features":["verification","comparison","holdout","recovery","evolution"],"lines":{"verification":52,"comparison":5,"holdout":5,"recovery":93,"evolution":1},"documentHash":"2d2d4f710909c83b4a936de99bb960e53a53cda46ee722077306f47907103428","overlap":["verification","comparison","holdout"],"rank":34},{"name":"dsh-perf-hud","version":"2.1.0","features":["verification","comparison","recovery","evolution","reflection"],"lines":{"verification":5,"comparison":126,"recovery":87,"evolution":45,"reflection":73},"documentHash":"2c77770e1319f35c3e63db541299eb039590c9759f1fc6f27da872602792d148","format":"npm-latest-readme","overlap":["verification","comparison"],"rank":24},{"name":"dsh-lessons","version":"0.3.3","features":["verification","comparison","reflection"],"lines":{"verification":15,"comparison":260,"reflection":1},"documentHash":"feb161f6193e508b1ffdfb0a36b11176c352765f0fcc2815f98840ee3bd5e83f","overlap":["verification","comparison"],"rank":23.6},{"name":"dsh-superagent-ptc","version":"0.1.12","features":["verification","comparison","coordination"],"lines":{"verification":13,"comparison":220,"coordination":17},"documentHash":"bbeaa80ae5b7a9adf03bb04c5d673d7b109021c488251db4f94b9cd903c54769","overlap":["verification","comparison"],"rank":23.6},{"name":"@dsh-enhanced/assistant-growth-experiments","version":"0.1.88","features":["comparison","holdout","recovery"],"overlap":["comparison","holdout"],"rank":20.6},{"name":"@dsh-ray/assistant-growth-experiments","version":"0.3.23","features":["comparison","holdout","recovery"],"overlap":["comparison","holdout"],"rank":20.6},{"name":"dsh-skill-security-review","version":"0.1.0","features":["verification","comparison","evolution"],"overlap":["verification","comparison"],"rank":20.6},{"name":"@deepwhale-cn/dsh-legal-viz","version":"0.5.5","features":["verification","comparison"],"overlap":["verification","comparison"],"rank":20.4},{"name":"@deepwhale-cn/dsh-prompt-regression","version":"0.1.0","features":["verification","comparison"],"overlap":["verification","comparison"],"rank":20.4},{"name":"dsh-eval","version":"0.5.41","features":["verification","comparison"],"overlap":["verification","comparison"],"rank":20.4}],"note":"匹配只用于发现。lines 是 README 中关键词首次出现的行号。只有简介的项目不可直接进入实验。","alternatives":[],"warnings":[],"at":"2026-12-28T12:35:33.800Z","skillId":"K1","version":1,"instruction":"查看 K1 第 1 代的对照结果"},{"id":"K1","kind":"skill","owner":"Codex","gap":"G1","scope":"播放器验收","versions":[{"version":1,"status":"REVIEW","card":{"title":"播放器切换后检查实际播放","scope":"播放器验收","when":"导航通过却没有起播，需对照重放和未见保留任务验证","steps":["固定同一段浏览器记录，比较只看导航和同时要求播放时间推进两种策略。另以浏览器解码帧回调观察后续画面。","确认以下观察全部成立：target、progress","记录实际结果及范围，缺失时不判通过。"],"output":"验收结论与观察依据","avoid":"仅用于有下一部本地 MP4 且允许播放的页面。排除无后续影片和加载失败；不移植上游执行器。","retireWhen":"若误判为通过、任一案例退化，或留出组没有改善，停止推荐。"},"proposed":{"actor":"Codex","at":"2026-12-28T12:35:59.591Z","checkpoint":"local:paired-1","treeHash":null},"origin":"dsh-evolution-lab@0.3.1 / R1","parent":null,"reason":"导航通过却没有起播，需对照重放和未见保留任务验证","samples":[{"actor":"Codex","at":"2026-12-28T12:36:24.587Z","checkpoint":"local:paired-1","treeHash":null,"caseId":"first-old","baseValue":0,"newValue":1,"baseEvidence":"dc328c32a4872face0b309ceef4b8c4ceca83c2bd50e0f96a8664cb9ed0c2042:before","newEvidence":"dc328c32a4872face0b309ceef4b8c4ceca83c2bd50e0f96a8664cb9ed0c2042:after","comparable":true,"safeToUse":true,"note":"frames.json#first-old"},{"actor":"Codex","at":"2026-12-28T12:36:24.590Z","checkpoint":"local:paired-1","treeHash":null,"caseId":"first-fixed","baseValue":1,"newValue":1,"baseEvidence":"a0405563ab1cdc90f6efb9f5e7c7ff5db1634e980bdd8b4051710e010a43f834:before","newEvidence":"a0405563ab1cdc90f6efb9f5e7c7ff5db1634e980bdd8b4051710e010a43f834:after","comparable":true,"safeToUse":true,"note":"frames.json#first-fixed"},{"actor":"Codex","at":"2026-12-28T12:36:24.590Z","checkpoint":"local:paired-1","treeHash":null,"caseId":"second-old","baseValue":0,"newValue":1,"baseEvidence":"ca88f392b08f90ea29329fae36a3a6f2f09fc923108124cea8c1f47a19190c7a:before","newEvidence":"ca88f392b08f90ea29329fae36a3a6f2f09fc923108124cea8c1f47a19190c7a:after","comparable":true,"safeToUse":true,"note":"frames.json#second-old"},{"actor":"Codex","at":"2026-12-28T12:36:24.590Z","checkpoint":"local:paired-1","treeHash":null,"caseId":"second-fixed","baseValue":1,"newValue":1,"baseEvidence":"73893b25b33cfd98bf721f09e4c0349f2dbf40a0d2ad8aab3a2bc69b70a9905a:before","newEvidence":"73893b25b33cfd98bf721f09e4c0349f2dbf40a0d2ad8aab3a2bc69b70a9905a:after","comparable":true,"safeToUse":true,"note":"frames.json#second-fixed"}],"plan":{"actor":"Codex","at":"2026-12-28T12:35:59.592Z","checkpoint":"local:paired-1","treeHash":null,"baseline":"每项成立：target","metric":"与外部预期相符记 1，否则 0；两组均有改善，单例不得退化","direction":"higher","minGain":0.25,"cases":["first-old","first-fixed","second-old","second-fixed"]},"experiment":{"reference":"dsh-evolution-lab","version":"0.3.1","documentHash":"2d2d4f710909c83b4a936de99bb960e53a53cda46ee722077306f47907103428","study":"R1","mechanism":"固定同一段浏览器记录，比较只看导航和同时要求播放时间推进两种策略。另以浏览器解码帧回调观察后续画面。","omit":"仅用于有下一部本地 MP4 且允许播放的页面。排除无后续影片和加载失败；不移植上游执行器。","falsifier":"若误判为通过、任一案例退化，或留出组没有改善，停止推荐。","testSet":"flow-frames-01","before":["target"],"after":["target","progress"],"holdouts":["second-old","second-fixed"],"baselineSize":2},"summary":{"complete":true,"average":0.5,"blockers":[],"eligible":true},"replay":{"results":[{"caseId":"first-old","reference":"frames.json#first-old","expected":false,"base":true,"candidate":false,"baseValue":0,"newValue":1,"falsePass":false,"signals":{"target":true,"progress":false}},{"caseId":"first-fixed","reference":"frames.json#first-fixed","expected":true,"base":true,"candidate":true,"baseValue":1,"newValue":1,"falsePass":false,"signals":{"target":true,"progress":true}},{"caseId":"second-old","reference":"frames.json#second-old","expected":false,"base":true,"candidate":false,"baseValue":0,"newValue":1,"falsePass":false,"signals":{"target":true,"progress":false}},{"caseId":"second-fixed","reference":"frames.json#second-fixed","expected":true,"base":true,"candidate":true,"baseValue":1,"newValue":1,"falsePass":false,"signals":{"target":true,"progress":true}}],"groups":[{"n":2,"base":1,"candidate":2},{"n":2,"base":1,"candidate":2}]}}],"changes":[],"activeVersion":null,"pendingVersion":1,"title":"播放器切换后检查实际播放","status":"REVIEW","instruction":"请未参与提议、计划和录入者依据真实记录复核。"}]}
+const $=id=>document.getElementById(id)
+const tags={open:'问题',slice:'切片',debt:'现实债',decision:'决策',role:'角色',reflection:'反思',skill:'技能',gap:'能力缺口',term:'术语',trial:'试用',study:'研究'}
+const groups={'全部':null,'任务与证据':['open','slice','debt'],'方法与技能':['reflection','skill','gap','trial','study'],'组织与决策':['role','decision','term']}
+function node(type,t,cls){const e=document.createElement(type);if(t!=null)e.textContent=t;if(cls)e.className=cls;return e}
+function draw(doc){
+ if(!Array.isArray(doc?.items)||!doc.items.every(x=>x&&typeof x.id==='string'&&typeof x.kind==='string'))throw Error('请选择有效的实验室 JSON 台账')
+ const items=doc.items
+ $('intro').hidden=true;$('view').hidden=false
+ $('meta').textContent='本地快照  /  '+(doc.current||'原始台账')+'  ·  '+(doc.seq??doc.history?.length??'—')+' 条操作'
+ $('title').textContent='项目交接台'
+ $('desc').textContent='共 '+items.length+' 项记录。打开明细查看原始范围、角色、未决事项和历史版本。'
+ $('notice').textContent=doc.current?'该快照不随代码变化而更新。重新生成报告才能反映新的证据。':'原始台账未重读一代记录，不能从这里判断当前版本是否通过。'
+ const nav=$('nav'),cards=$('cards'),q=node('input');nav.replaceChildren()
+ q.type='search';q.placeholder='按编号、负责人或内容筛选';q.setAttribute('aria-label',q.placeholder)
+ let chosen='全部'
+ const buttons=[]
+ function display(){
+  cards.replaceChildren()
+  for(const b of buttons)b.setAttribute('aria-pressed',String(chosen===b.textContent))
+  for(const x of items){
+   if(groups[chosen]&&!groups[chosen].includes(x.kind))continue
+   if(!JSON.stringify(x).toLowerCase().includes(q.value.trim().toLowerCase()))continue
+   const card=node('article',null,'card'),bar=node('div',null,'bar')
+   bar.append(node('span',(tags[x.kind]||x.kind)+'  /  '+x.id+'  ·  '+(x.owner||'未指定'),'mono'),node('span',x.status,'tag'))
+   card.append(bar,node('h3',x.title||x.question||x.id))
+   const list=node('dl'),r=x.rounds?.at(-1)
+   for(const [k,v] of [['范围',x.scope],['标准',x.metric||x.acceptance],['预测',r?.plan?.prediction],['观察',r?.result?.observation],['未覆盖',r?.result?.limit],['待处理',x.blocks?.join('；')||x.currentBlocks?.join('；')],['下一步',x.instruction||x.handoff?.next],['触发',x.trigger||x.handoff?.trigger]]){
+    if(v)list.append(node('dt',k),node('dd',v))
+   }
+   const more=node('details');more.append(node('summary','展开原始条目'),node('pre',JSON.stringify(x,null,2)))
+   card.append(list,more);cards.append(card)
+  }
+  if(!cards.children.length)cards.append(node('p','当前筛选下没有记录。'))
+ }
+ for(const g of Object.keys(groups)){const b=node('button',g);b.onclick=()=>{chosen=g;display()};nav.append(b);buttons.push(b)}
+ q.oninput=display;nav.append(q);display()
+}
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{draw(JSON.parse((await file.text()).replace(/^\uFEFF/,'')))}
+ catch(err){$('notice').textContent='未能打开文件，未切换记录。'+err.message}
+}
+if(initial)draw(initial);else $('notice').textContent='当前展示设计示例。未加载用户数据，未运行任何检验。'
+</script></html>

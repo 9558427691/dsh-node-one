@@ -1,5 +1,11 @@
 # 节点一代 · README
 
+## 1.8.0 发布分支
+
+[插件](plugin/README.md) 已集成[节点一代实验室](plugin/lab/README.md)。下载整个分支并解压，保留目录结构。Windows 升级脚本 `upgrade.cmd` 仅适用于匹配的原版 1.7.0 安装。验证时在 `plugin` 目录运行 `node --test`、`node tests/guard-boundary.mjs` 和 `node verify-dsh.mjs`。
+
+## 原项目说明
+
 （张程 1697248559@qq.com）
 
 **一句话**：与任何具体项目、实例无关、可直接复用的角色方法包。底座：**自主 · 真实 · 迭代 · 先加后减法 · 无限**。

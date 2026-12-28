@@ -1,3 +1,7 @@
+## 1.8.0
+
+原插件已集成实验室 1.2.0-alpha.3。保留原有检查点、评审和写入保护。仅加载 dsh-node-one，勿重复加载独立实验室。设置 lab 为 false 可关闭实验室。默认关闭公开检索，台账按 sourceDir 隔离，缺省取启动目录。同一来源管理多个项目时，分别配置 lab.project 和 lab.workspace。工作区用绝对路径。详见 [实验室说明](lab/README.md)。
+
 # 节点一代 · 备份、检查点、独立评审与写入门禁（dsh-node-one · 开源版）
 
 > DeepSeek Harness 插件 · **1.5.0** · 开源构建（明文 payload.cjs，可选密封）· 需要 DSH `0.3.0-rc.4`

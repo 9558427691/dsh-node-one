@@ -1,0 +1,8 @@
+{
+  "body":"修复后，四条记录都判对了。",
+  "additions":[
+    {"kind":"invitation","conclusion":"你希望我下一步做什么？","basis":"","impact":""},
+    {"kind":"repeat","conclusion":"我们取得了阶段性的成果。","basis":"","impact":""},
+    {"kind":"boundary","conclusion":"四条记录只涉及同一次播放器修复，无法据此判断其他项目能否受益。","basis":"流光试验记录","impact":"限定结论适用范围"}
+  ]
+}

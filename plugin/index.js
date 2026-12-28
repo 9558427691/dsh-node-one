@@ -1,4 +1,6 @@
-// dsh-node-one loader v1.5.1 — dual mode: sealed payload.enc (AES-256-GCM) if present,
+import {apply as installLab} from './lab/index.js'
+import {createHash} from 'node:crypto'
+// dsh-node-one loader v1.5.0 — dual mode: sealed payload.enc (AES-256-GCM) if present,
 // otherwise plaintext payload.cjs (open-source build). No plugin logic lives here.
 // Sealed key file: process.env.DSH_NODE_ONE_KEY_FILE or %DSH_HOME%\keys\dsh-node-one.key
 import { readFileSync, existsSync } from 'node:fs'
@@ -11,7 +13,7 @@ import os from 'node:os'
 import vm from 'node:vm'
 
 export const name = 'dsh-node-one'
-export const inject = ['tools', 'skills']
+export const inject = ['tools', 'skills', 'systemPrompt']
 
 const MAGIC = Buffer.from('NO1E', 'ascii')
 const FORMAT = 1
@@ -87,5 +89,18 @@ function loadPayload() {
 export async function apply(ctx, config) {
   const mod = loadPayload()
   if (!mod || typeof mod.apply !== 'function') throw new Error('dsh-node-one: decrypted payload has no apply export')
-  return await mod.apply(ctx, config)
+  const result = mod.apply(ctx, config)
+  if (config?.lab !== false) {
+    const options = config?.lab || {}
+    const home = process.env.DSH_HOME || path.join(os.homedir(), '.dsh')
+    const root = path.resolve(config?.sourceDir || process.cwd())
+    const project = options.project || 'local-' + createHash('sha256').update(root).digest('hex').slice(0,16)
+    installLab(ctx, {
+      ...options, project,
+      workspace: options.workspace || path.join(home, 'node-one-lab', encodeURIComponent(project).replaceAll('.', '%2E')),
+      revision: options.revision || '1.8.0',
+      allowPublicSearch: options.allowPublicSearch === true
+    })
+  }
+  return result
 }

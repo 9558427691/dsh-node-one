@@ -1,0 +1,226 @@
+{
+  "ok": true,
+  "seq": 4,
+  "mode": "planning",
+  "current": "local:paired-1",
+  "treeHash": null,
+  "advisory": null,
+  "skipped": null,
+  "identity": "self_reported",
+  "legacySnapshot": false,
+  "item": {
+    "id": "K1",
+    "kind": "skill",
+    "owner": "Codex",
+    "gap": "G1",
+    "scope": "播放器验收",
+    "versions": [
+      {
+        "version": 1,
+        "status": "REVIEW",
+        "card": {
+          "title": "播放器切换后检查实际播放",
+          "scope": "播放器验收",
+          "when": "导航通过却没有起播，需对照重放和未见保留任务验证",
+          "steps": [
+            "固定同一段浏览器记录，比较只看导航和同时要求播放时间推进两种策略。另以浏览器解码帧回调观察后续画面。",
+            "确认以下观察全部成立：target、progress",
+            "记录实际结果及范围，缺失时不判通过。"
+          ],
+          "output": "验收结论与观察依据",
+          "avoid": "仅用于有下一部本地 MP4 且允许播放的页面。排除无后续影片和加载失败；不移植上游执行器。",
+          "retireWhen": "若误判为通过、任一案例退化，或留出组没有改善，停止推荐。"
+        },
+        "proposed": {
+          "actor": "Codex",
+          "at": "2026-12-28T12:35:59.591Z",
+          "checkpoint": "local:paired-1",
+          "treeHash": null
+        },
+        "origin": "dsh-evolution-lab@0.3.1 / R1",
+        "parent": null,
+        "reason": "导航通过却没有起播，需对照重放和未见保留任务验证",
+        "samples": [
+          {
+            "actor": "Codex",
+            "at": "2026-12-28T12:36:24.587Z",
+            "checkpoint": "local:paired-1",
+            "treeHash": null,
+            "caseId": "first-old",
+            "baseValue": 0,
+            "newValue": 1,
+            "baseEvidence": "dc328c32a4872face0b309ceef4b8c4ceca83c2bd50e0f96a8664cb9ed0c2042:before",
+            "newEvidence": "dc328c32a4872face0b309ceef4b8c4ceca83c2bd50e0f96a8664cb9ed0c2042:after",
+            "comparable": true,
+            "safeToUse": true,
+            "note": "frames.json#first-old"
+          },
+          {
+            "actor": "Codex",
+            "at": "2026-12-28T12:36:24.590Z",
+            "checkpoint": "local:paired-1",
+            "treeHash": null,
+            "caseId": "first-fixed",
+            "baseValue": 1,
+            "newValue": 1,
+            "baseEvidence": "a0405563ab1cdc90f6efb9f5e7c7ff5db1634e980bdd8b4051710e010a43f834:before",
+            "newEvidence": "a0405563ab1cdc90f6efb9f5e7c7ff5db1634e980bdd8b4051710e010a43f834:after",
+            "comparable": true,
+            "safeToUse": true,
+            "note": "frames.json#first-fixed"
+          },
+          {
+            "actor": "Codex",
+            "at": "2026-12-28T12:36:24.590Z",
+            "checkpoint": "local:paired-1",
+            "treeHash": null,
+            "caseId": "second-old",
+            "baseValue": 0,
+            "newValue": 1,
+            "baseEvidence": "ca88f392b08f90ea29329fae36a3a6f2f09fc923108124cea8c1f47a19190c7a:before",
+            "newEvidence": "ca88f392b08f90ea29329fae36a3a6f2f09fc923108124cea8c1f47a19190c7a:after",
+            "comparable": true,
+            "safeToUse": true,
+            "note": "frames.json#second-old"
+          },
+          {
+            "actor": "Codex",
+            "at": "2026-12-28T12:36:24.590Z",
+            "checkpoint": "local:paired-1",
+            "treeHash": null,
+            "caseId": "second-fixed",
+            "baseValue": 1,
+            "newValue": 1,
+            "baseEvidence": "73893b25b33cfd98bf721f09e4c0349f2dbf40a0d2ad8aab3a2bc69b70a9905a:before",
+            "newEvidence": "73893b25b33cfd98bf721f09e4c0349f2dbf40a0d2ad8aab3a2bc69b70a9905a:after",
+            "comparable": true,
+            "safeToUse": true,
+            "note": "frames.json#second-fixed"
+          }
+        ],
+        "plan": {
+          "actor": "Codex",
+          "at": "2026-12-28T12:35:59.592Z",
+          "checkpoint": "local:paired-1",
+          "treeHash": null,
+          "baseline": "每项成立：target",
+          "metric": "与外部预期相符记 1，否则 0；两组均有改善，单例不得退化",
+          "direction": "higher",
+          "minGain": 0.25,
+          "cases": [
+            "first-old",
+            "first-fixed",
+            "second-old",
+            "second-fixed"
+          ]
+        },
+        "experiment": {
+          "reference": "dsh-evolution-lab",
+          "version": "0.3.1",
+          "documentHash": "2d2d4f710909c83b4a936de99bb960e53a53cda46ee722077306f47907103428",
+          "study": "R1",
+          "mechanism": "固定同一段浏览器记录，比较只看导航和同时要求播放时间推进两种策略。另以浏览器解码帧回调观察后续画面。",
+          "omit": "仅用于有下一部本地 MP4 且允许播放的页面。排除无后续影片和加载失败；不移植上游执行器。",
+          "falsifier": "若误判为通过、任一案例退化，或留出组没有改善，停止推荐。",
+          "testSet": "flow-frames-01",
+          "before": [
+            "target"
+          ],
+          "after": [
+            "target",
+            "progress"
+          ],
+          "holdouts": [
+            "second-old",
+            "second-fixed"
+          ],
+          "baselineSize": 2
+        },
+        "summary": {
+          "complete": true,
+          "average": 0.5,
+          "blockers": [],
+          "eligible": true
+        },
+        "replay": {
+          "results": [
+            {
+              "caseId": "first-old",
+              "reference": "frames.json#first-old",
+              "expected": false,
+              "base": true,
+              "candidate": false,
+              "baseValue": 0,
+              "newValue": 1,
+              "falsePass": false,
+              "signals": {
+                "target": true,
+                "progress": false
+              }
+            },
+            {
+              "caseId": "first-fixed",
+              "reference": "frames.json#first-fixed",
+              "expected": true,
+              "base": true,
+              "candidate": true,
+              "baseValue": 1,
+              "newValue": 1,
+              "falsePass": false,
+              "signals": {
+                "target": true,
+                "progress": true
+              }
+            },
+            {
+              "caseId": "second-old",
+              "reference": "frames.json#second-old",
+              "expected": false,
+              "base": true,
+              "candidate": false,
+              "baseValue": 0,
+              "newValue": 1,
+              "falsePass": false,
+              "signals": {
+                "target": true,
+                "progress": false
+              }
+            },
+            {
+              "caseId": "second-fixed",
+              "reference": "frames.json#second-fixed",
+              "expected": true,
+              "base": true,
+              "candidate": true,
+              "baseValue": 1,
+              "newValue": 1,
+              "falsePass": false,
+              "signals": {
+                "target": true,
+                "progress": true
+              }
+            }
+          ],
+          "groups": [
+            {
+              "n": 2,
+              "base": 1,
+              "candidate": 2
+            },
+            {
+              "n": 2,
+              "base": 1,
+              "candidate": 2
+            }
+          ]
+        }
+      }
+    ],
+    "changes": [],
+    "activeVersion": null,
+    "pendingVersion": 1,
+    "title": "播放器切换后检查实际播放",
+    "status": "REVIEW",
+    "instruction": "请未参与提议、计划和录入者依据真实记录复核。"
+  }
+}

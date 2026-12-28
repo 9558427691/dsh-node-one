@@ -1,0 +1,205 @@
+{
+  "ok": true,
+  "seq": 2,
+  "mode": "planning",
+  "current": "local:paired-1",
+  "treeHash": null,
+  "advisory": null,
+  "skipped": null,
+  "identity": "self_reported",
+  "legacySnapshot": false,
+  "item": {
+    "id": "R1",
+    "kind": "study",
+    "status": "FOUND",
+    "owner": "Codex",
+    "scope": "播放器验收",
+    "title": "导航通过却没有起播，需对照重放和未见保留任务验证",
+    "linked": "G1",
+    "needs": [
+      "verification",
+      "comparison",
+      "holdout"
+    ],
+    "total": 7030,
+    "matched": 567,
+    "shortlist": [
+      {
+        "name": "dsh-evolution-lab",
+        "version": "0.3.1",
+        "features": [
+          "verification",
+          "comparison",
+          "holdout",
+          "recovery",
+          "evolution"
+        ],
+        "lines": {
+          "verification": 52,
+          "comparison": 5,
+          "holdout": 5,
+          "recovery": 93,
+          "evolution": 1
+        },
+        "documentHash": "2d2d4f710909c83b4a936de99bb960e53a53cda46ee722077306f47907103428",
+        "overlap": [
+          "verification",
+          "comparison",
+          "holdout"
+        ],
+        "rank": 34
+      },
+      {
+        "name": "dsh-perf-hud",
+        "version": "2.1.0",
+        "features": [
+          "verification",
+          "comparison",
+          "recovery",
+          "evolution",
+          "reflection"
+        ],
+        "lines": {
+          "verification": 5,
+          "comparison": 126,
+          "recovery": 87,
+          "evolution": 45,
+          "reflection": 73
+        },
+        "documentHash": "2c77770e1319f35c3e63db541299eb039590c9759f1fc6f27da872602792d148",
+        "format": "npm-latest-readme",
+        "overlap": [
+          "verification",
+          "comparison"
+        ],
+        "rank": 24
+      },
+      {
+        "name": "dsh-lessons",
+        "version": "0.3.3",
+        "features": [
+          "verification",
+          "comparison",
+          "reflection"
+        ],
+        "lines": {
+          "verification": 15,
+          "comparison": 260,
+          "reflection": 1
+        },
+        "documentHash": "feb161f6193e508b1ffdfb0a36b11176c352765f0fcc2815f98840ee3bd5e83f",
+        "overlap": [
+          "verification",
+          "comparison"
+        ],
+        "rank": 23.6
+      },
+      {
+        "name": "dsh-superagent-ptc",
+        "version": "0.1.12",
+        "features": [
+          "verification",
+          "comparison",
+          "coordination"
+        ],
+        "lines": {
+          "verification": 13,
+          "comparison": 220,
+          "coordination": 17
+        },
+        "documentHash": "bbeaa80ae5b7a9adf03bb04c5d673d7b109021c488251db4f94b9cd903c54769",
+        "overlap": [
+          "verification",
+          "comparison"
+        ],
+        "rank": 23.6
+      },
+      {
+        "name": "@dsh-enhanced/assistant-growth-experiments",
+        "version": "0.1.88",
+        "features": [
+          "comparison",
+          "holdout",
+          "recovery"
+        ],
+        "overlap": [
+          "comparison",
+          "holdout"
+        ],
+        "rank": 20.6
+      },
+      {
+        "name": "@dsh-ray/assistant-growth-experiments",
+        "version": "0.3.23",
+        "features": [
+          "comparison",
+          "holdout",
+          "recovery"
+        ],
+        "overlap": [
+          "comparison",
+          "holdout"
+        ],
+        "rank": 20.6
+      },
+      {
+        "name": "dsh-skill-security-review",
+        "version": "0.1.0",
+        "features": [
+          "verification",
+          "comparison",
+          "evolution"
+        ],
+        "overlap": [
+          "verification",
+          "comparison"
+        ],
+        "rank": 20.6
+      },
+      {
+        "name": "@deepwhale-cn/dsh-legal-viz",
+        "version": "0.5.5",
+        "features": [
+          "verification",
+          "comparison"
+        ],
+        "overlap": [
+          "verification",
+          "comparison"
+        ],
+        "rank": 20.4
+      },
+      {
+        "name": "@deepwhale-cn/dsh-prompt-regression",
+        "version": "0.1.0",
+        "features": [
+          "verification",
+          "comparison"
+        ],
+        "overlap": [
+          "verification",
+          "comparison"
+        ],
+        "rank": 20.4
+      },
+      {
+        "name": "dsh-eval",
+        "version": "0.5.41",
+        "features": [
+          "verification",
+          "comparison"
+        ],
+        "overlap": [
+          "verification",
+          "comparison"
+        ],
+        "rank": 20.4
+      }
+    ],
+    "note": "匹配只用于发现。lines 是 README 中关键词首次出现的行号。只有简介的项目不可直接进入实验。",
+    "alternatives": [],
+    "warnings": [],
+    "at": "2026-12-28T12:35:33.800Z",
+    "instruction": "先读来源与限制，能简化已有规则就不加技能"
+  }
+}

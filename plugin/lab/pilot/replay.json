@@ -1,0 +1,44 @@
+{
+  "action": "replay",
+  "actor": "Codex",
+  "id": "K1",
+  "testSet": "flow-frames-01",
+  "observations": [
+    {
+      "caseId": "first-old",
+      "expected": false,
+      "facts": {
+        "target": true,
+        "progress": false
+      },
+      "evidence": "frames.json#first-old"
+    },
+    {
+      "caseId": "first-fixed",
+      "expected": true,
+      "facts": {
+        "target": true,
+        "progress": true
+      },
+      "evidence": "frames.json#first-fixed"
+    },
+    {
+      "caseId": "second-old",
+      "expected": false,
+      "facts": {
+        "target": true,
+        "progress": false
+      },
+      "evidence": "frames.json#second-old"
+    },
+    {
+      "caseId": "second-fixed",
+      "expected": true,
+      "facts": {
+        "target": true,
+        "progress": true
+      },
+      "evidence": "frames.json#second-fixed"
+    }
+  ]
+}

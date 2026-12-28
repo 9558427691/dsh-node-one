@@ -1617,9 +1617,9 @@ const NODE_METHOD = "# 角色方法 · 节点一代｜自主 · 真实 · 迭代
 const { DEV_DEFAULTS, createDevRuntime, renderCheckpoint, renderCheckpointHistory, renderCheckpointRestore, renderConsole, renderGuide, renderReview } = __dev;
 
 const name = 'dsh-node-one'
-const inject = ['tools', 'skills']
+const inject = ['tools', 'skills', 'systemPrompt'] // 1.6.1：0.4.0 访问 ctx.systemPrompt 必须先声明 inject
 
-const VERSION = '1.5.1'
+const VERSION = '1.5.0'
 const STORE_SCHEMA = 'node-one-store@1'
 const MANIFEST_SCHEMA = 'node-one-manifest@1'
 const DEFAULT_IGNORE = ['node_modules', '.git', '.hg', '.svn', '.DS_Store', 'Thumbs.db']
@@ -3254,6 +3254,9 @@ async function apply(ctx, config) {
 
   // 1.5.0 写入门禁：任何工具对方法节点目录的直接写入都被拒绝；
   // 唯一写入通道是 node_one_propose / node_one_evaluate（评估 → 自我迭代）。
+  // 1.7.0：判定从「参数文本子串包含」升级为「路径边界判定」——只有真正位于
+  // 方法节点目录内（或就是它本身）的目标才拒绝；兄弟目录（如 *节点一代_对外发布*、
+  // install-local）与只读工具不再误伤。无法解析的路径保守按「提及即拒」处理。
   if (cfg.guard && cfg.guardTools && cfg.sourceDir && typeof ctx.tools.guard === 'function') {
     const src = cfg.sourceDir
     const variants = [
@@ -3264,6 +3267,54 @@ async function apply(ctx, config) {
       src.replace(/\//g, '\\').replace(/\\/g, '\\\\'),
     ]
     const deny = 'node-one 写入门禁：对方法节点目录的写入必须通过 node_one_propose 评估，由节点一代自我迭代（防写入危险方法）。'
+    const normalizeForCompare = (p) => {
+      let s = String(p).replace(/\\/g, '/')
+      if (s.length > 1 && s.endsWith('/')) s = s.slice(0, -1)
+      if (process.platform === 'win32') s = s.toLowerCase()
+      return s
+    }
+    const srcBase = normalizeForCompare(path.resolve(src))
+    // 目标是否真正位于方法节点目录内（或就是该目录本身）
+    const insideMethodNode = (candidate) => {
+      const text = String(candidate).trim()
+      if (!text) return false
+      if (!/[\\/]/.test(text) && !/^[A-Za-z]:/.test(text) && text !== '.' && text !== '..') return false
+      let abs
+      try {
+        abs = normalizeForCompare(path.resolve(text))
+      } catch {
+        return false
+      }
+      return abs === srcBase || abs.startsWith(srcBase + '/')
+    }
+    // 收集路径候选：结构化工具解析 JSON 字符串值；shell 命令按引号/管道符/空白切词
+    const collectCandidates = (argsText) => {
+      const out = new Set()
+      const add = (s) => {
+        if (typeof s !== 'string') return
+        const t = s.trim()
+        if (!t) return
+        if (/["'`|&;<>()\s]/.test(t)) {
+          for (const tok of t.split(/["'`|&;<>()\s]+/)) {
+            if (tok.trim()) out.add(tok.trim())
+          }
+        } else {
+          out.add(t)
+        }
+      }
+      try {
+        const obj = JSON.parse(argsText)
+        const walk = (v) => {
+          if (typeof v === 'string') add(v)
+          else if (Array.isArray(v)) v.forEach(walk)
+          else if (v && typeof v === 'object') Object.values(v).forEach(walk)
+        }
+        walk(obj)
+      } catch {
+        add(argsText)
+      }
+      return [...out]
+    }
     ctx.tools.guard((exec) => {
       try {
         const name = String((exec && exec.name) || '')
@@ -3280,40 +3331,59 @@ async function apply(ctx, config) {
         const writer = /^(write|edit|apply_patch|str_replace_editor|move|delete|copy|rename)/i.test(name)
         const shell = /^(bash|pwsh|terminal_send|terminal_open|run_code|cua_run_code)/i.test(name)
         const reader = /^(read|glob|grep|list|search)/i.test(name)
-        if (writer || shell || !reader) return deny
-        return undefined
+        if (reader) return undefined
+        if (writer || shell) {
+          // 路径边界判定：只有真正落在方法节点目录内的候选才拒绝
+          const inside = collectCandidates(argsText).some((c) => insideMethodNode(c))
+          return inside ? deny : undefined
+        }
+        // 未知工具且提及路径：保守拒绝（fail-closed）
+        return deny
       } catch {
         return undefined
       }
     })
   }
 
-  // 1.5.0 自动激活：打开插件就开始调用——每次代理创建注入激活提示；
-  // 新会话（startup）额外 followup 唤醒，让本轮第一步就调用节点一代。
-  if (cfg.activate && typeof ctx.on === 'function') {
-    ctx.on('agent/created', ({ agent, source }) => {
-      try {
-        if (!agent) return
-        const injectText = [
-          '节点一代已激活。本轮工作请按方法执行：',
-          '1) 先调用 node_one_status 了解方法节点与检查点状态；',
-          '2) 改代码前建检查点 node_one_checkpoint（before），改后用同一条真实命令验证（after）；关键改动请 node_one_review 独立评审；',
-          '3) 对方法节点（节点一代文档）的任何修改必须通过 node_one_propose 评估——禁止用文件工具直写。',
-        ].join('\n')
-        if (typeof agent.inject === 'function') {
-          agent.inject({ content: [{ type: 'text', text: injectText }], source: { kind: 'node-one' } })
+  // 1.5.0 自动激活；1.6.0 适配 DSH 0.4.0——agent.inject/agent.followup 在 0.4.0 已改义为「注入下一条消息」，
+  // 正牌注入面是 ctx.systemPrompt.section（官方插件 harness-dev-context 等均用此 API）。
+  // 0.4.0+ 走 section（每轮常驻上下文，不再自动 followup 唤醒）；0.3.x 保留旧路径（agent/created + inject + followup）。
+  if (cfg.activate) {
+    const injectText = [
+      '节点一代已激活。本轮工作请按方法执行：',
+      '1) 先调用 node_one_status 了解方法节点与检查点状态；',
+      '2) 改代码前建检查点 node_one_checkpoint（before），改后用同一条真实命令验证（after）；关键改动请 node_one_review 独立评审；',
+      '3) 对方法节点（节点一代文档）的任何修改必须通过 node_one_propose 评估——禁止用文件工具直写。',
+    ].join('\n')
+    if (ctx.systemPrompt && typeof ctx.systemPrompt.section === 'function') {
+      // DSH 0.4.0+：systemPrompt 小节（每轮组装时注入，不触碰消息流）
+      ctx.systemPrompt.section({
+        name: 'node-one-activation',
+        order: 0, // 1.6.1：固定有限数值（getSectionOrder 对未注册名返回非数值，触发 order 校验失败）
+        interpolate: false,
+        text: () => injectText,
+        retirement: '节点一代激活提示不再适用。',
+      })
+    } else if (typeof ctx.on === 'function') {
+      // DSH 0.3.x：旧路径——agent/created 注入 + startup followup 唤醒
+      ctx.on('agent/created', ({ agent, source }) => {
+        try {
+          if (!agent) return
+          if (typeof agent.inject === 'function') {
+            agent.inject({ content: [{ type: 'text', text: injectText }], source: { kind: 'node-one' } })
+          }
+          const followupOnStartup = cfg.activateFollowup !== 'never' && (cfg.activateFollowup === 'always' || source === 'startup')
+          if (followupOnStartup && typeof agent.followup === 'function') {
+            agent.followup({
+              content: [{ type: 'text', text: '节点一代已激活。请先调用 node_one_status 查看方法节点与检查点状态，并按节点一代方法安排本轮工作（改前检查点、改后同一条复现、非作者复验）。' }],
+              source: { kind: 'node-one' },
+            })
+          }
+        } catch {
+          /* never break agent creation */
         }
-        const followupOnStartup = cfg.activateFollowup !== 'never' && (cfg.activateFollowup === 'always' || source === 'startup')
-        if (followupOnStartup && typeof agent.followup === 'function') {
-          agent.followup({
-            content: [{ type: 'text', text: '节点一代已激活。请先调用 node_one_status 查看方法节点与检查点状态，并按节点一代方法安排本轮工作（改前检查点、改后同一条复现、非作者复验）。' }],
-            source: { kind: 'node-one' },
-          })
-        }
-      } catch {
-        /* never break agent creation */
-      }
-    })
+      })
+    }
   }
 
   ctx.effect(() => () => {

@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "seq": 3,
+  "mode": "planning",
+  "current": "local:paired-1",
+  "treeHash": null,
+  "advisory": null,
+  "skipped": null,
+  "identity": "self_reported",
+  "legacySnapshot": false,
+  "item": {
+    "id": "K1",
+    "kind": "skill",
+    "owner": "Codex",
+    "gap": "G1",
+    "scope": "播放器验收",
+    "versions": [
+      {
+        "version": 1,
+        "status": "SAMPLING",
+        "card": {
+          "title": "播放器切换后检查实际播放",
+          "scope": "播放器验收",
+          "when": "导航通过却没有起播，需对照重放和未见保留任务验证",
+          "steps": [
+            "固定同一段浏览器记录，比较只看导航和同时要求播放时间推进两种策略。另以浏览器解码帧回调观察后续画面。",
+            "确认以下观察全部成立：target、progress",
+            "记录实际结果及范围，缺失时不判通过。"
+          ],
+          "output": "验收结论与观察依据",
+          "avoid": "仅用于有下一部本地 MP4 且允许播放的页面。排除无后续影片和加载失败；不移植上游执行器。",
+          "retireWhen": "若误判为通过、任一案例退化，或留出组没有改善，停止推荐。"
+        },
+        "proposed": {
+          "actor": "Codex",
+          "at": "2026-12-28T12:35:59.591Z",
+          "checkpoint": "local:paired-1",
+          "treeHash": null
+        },
+        "origin": "dsh-evolution-lab@0.3.1 / R1",
+        "parent": null,
+        "reason": "导航通过却没有起播，需对照重放和未见保留任务验证",
+        "samples": [],
+        "plan": {
+          "actor": "Codex",
+          "at": "2026-12-28T12:35:59.592Z",
+          "checkpoint": "local:paired-1",
+          "treeHash": null,
+          "baseline": "每项成立：target",
+          "metric": "与外部预期相符记 1，否则 0；两组均有改善，单例不得退化",
+          "direction": "higher",
+          "minGain": 0.25,
+          "cases": [
+            "first-old",
+            "first-fixed",
+            "second-old",
+            "second-fixed"
+          ]
+        },
+        "experiment": {
+          "reference": "dsh-evolution-lab",
+          "version": "0.3.1",
+          "documentHash": "2d2d4f710909c83b4a936de99bb960e53a53cda46ee722077306f47907103428",
+          "study": "R1",
+          "mechanism": "固定同一段浏览器记录，比较只看导航和同时要求播放时间推进两种策略。另以浏览器解码帧回调观察后续画面。",
+          "omit": "仅用于有下一部本地 MP4 且允许播放的页面。排除无后续影片和加载失败；不移植上游执行器。",
+          "falsifier": "若误判为通过、任一案例退化，或留出组没有改善，停止推荐。",
+          "testSet": "flow-frames-01",
+          "before": [
+            "target"
+          ],
+          "after": [
+            "target",
+            "progress"
+          ],
+          "holdouts": [
+            "second-old",
+            "second-fixed"
+          ],
+          "baselineSize": 2
+        }
+      }
+    ],
+    "changes": [],
+    "activeVersion": null,
+    "pendingVersion": 1,
+    "title": "播放器切换后检查实际播放",
+    "status": "SAMPLING",
+    "instruction": "尚缺 4 组对照。"
+  }
+}
