@@ -1,0 +1,12 @@
+{"id":"F2","expected":"[10,10]"}
+{"id":"F3","expected":"[1,2]"}
+{"id":"F4","expected":3}
+{"id":"F6","expected":"[9,8]"}
+{"id":"B2","expected":7}
+{"id":"B3","expected":"[\"A\",\"B\"]"}
+{"id":"B4","expected":30}
+{"id":"B5","expected":0}
+{"id":"R2","expected":"[\"A\",\"B\"]"}
+{"id":"R4","expected":"[\"A\",\"B\"]"}
+{"id":"R5","expected":"[[\"A\",9],[\"B\",8]]"}
+{"id":"R6","expected":0}

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "节点一代 · 备份、检查点、独立评审与写入门禁（开源版）",
-    "description": "内置「节点一代」角色方法（技能 `node-one`）与「新手导师」（技能 `agent-engineer-mentor`）。方法节点自动生成不可变代际快照；代码目录显式建立不可变检查点并可选运行真实验证命令写入证据台账；node_one_review 把检查点限长 diff 与最新验证证据交给独立 reviewer 模型（默认与主智能体不同）返回结构化结论并留档；node_one_console 给出被跟踪目录的检查点/评审仪表盘；node_one_guide 用大白话给零基础用户讲流程/术语，并给出某目录的当前检查点、最近验证、独立评审结论与“下一步”建议。1.5.0 新增自动激活与写入门禁：每次会话代理创建自动注入激活提示并在新会话自动 followup 唤醒；guard 开启时任何工具对方法节点目录的直接写入被拒绝，外来改动自动隔离为 pending 提案并恢复上一代，所有写入只能通过 node_one_propose / node_one_evaluate 评估（确定性护栏 + 可选独立 reviewer 模型）通过后由节点一代自我迭代。独立评审仍是模型评审，不是真人审计；评审失败不改代码、如实留档。快照/证据/评审/提案为明文，旧检查点不自动删除，不替代 Git。配置：sourceDir、storeDir、auto、pollMs、debounceMs、maxFileBytes、ignore、devIgnore、devMaxFiles、devMaxTotalBytes、reviewer{...}、registerSkill、guard/guardTools/guardQuarantine/guardReviewer、activate/activateFollowup。开源发布：index.js 为加载器，优先读明文 payload.cjs；若存在密封的 payload.enc 则按 AES-256-GCM + Brotli 解密（32 字节密钥位于 %DSH_HOME%\\keys\\dsh-node-one.key，可用 DSH_NODE_ONE_KEY_FILE 覆盖）。静态加密保护不是 DRM。需要 DSH 0.3.0-rc.4。"
+    "title": "节点一代 · 工程验证与版本选择",
+    "description": "在「节点一代 · 技能」中勾选「切换版本」打开本机版本列表。提供检查点、验证、独立评审、方法代际和每周反馈。"
   }
 }

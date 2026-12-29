@@ -1,7 +1,7 @@
 {
   "name": "dsh-node-one",
-  "version": "1.5.1",
-  "description": "节点一代（NODE-01）角色方法与开发闭环 DeepSeek Harness 插件：方法节点自动代际备份、开发检查点与真实验证证据、独立多模型评审、写入门禁（评估→自我迭代）与打开即用自动激活。Node One role-method plugin for DeepSeek Harness: generation snapshots, dev checkpoints with real verification, independent multi-model review, a write gate and auto-activation.",
+  "version": "1.12.2",
+  "description": "节点一代 · Checkpoints, verification, independent review and version selection for DeepSeek Harness",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
@@ -11,32 +11,55 @@
     "code-review",
     "snapshot"
   ],
-  "author": {
-    "name": "张程",
-    "email": "1697248559@qq.com"
-  },
+  "author": "张程",
   "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./client": "./client.js"
   },
   "files": [
     "index.js",
-    "payload.cjs",
-    "cordis.patch.yml",
+    "scripts/",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "cordis.patch.yml",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "client.js",
+    "selector.js",
+    "versions.cjs"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.4",
+    "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1",
     "node": ">=20"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
     }
+  },
+  "scripts": {
+    "test": "npm --prefix .. test",
+    "prepublishOnly": "npm --prefix .. run release:check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/9558427691/dsh-node-one.git",
+    "directory": "plugin"
+  },
+  "homepage": "https://github.com/9558427691/dsh-node-one#readme",
+  "bugs": {
+    "url": "https://github.com/9558427691/dsh-node-one/issues"
   }
 }

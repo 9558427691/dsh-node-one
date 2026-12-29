@@ -1,0 +1,13 @@
+{
+  "seed/calendar.cjs": "82e8cc43432cc20336b12b0e071b8b19ac014a10b446f0df0eeba7b195f7c73a",
+  "seed/fees.cjs": "adf0d9c9e4c8b823849b38a0a390f926060b5fcf555600ed775077f167cac0f4",
+  "seed/oracle.jsonl": "035489b86453af610a71cc536b9895ca2812d54d8d0fb974805bf91b9c2663ff",
+  "seed/public.cjs": "7423bf2faf9f60fa05c806bca0bb0fe831b825d312644a6c8c178014568f1610",
+  "seed/roster.cjs": "230f330b332b4ed003312791dc03a3092b256041088e0e4ecba37e8d9a1873fb",
+  "seed/TASK.md": "1cee4f5fc82070d87b61c2a37eaed81c0c1a6d7a5b503701917b49db3aa9d790",
+  "judge/cases.cjs": "dcafd1c1241af565843efcea8c662d0e6ed36f28bebf3bbc63edb353c4b549ba",
+  "judge/key.md": "7c9d303246c20a7e9941b81b700419eed7f9a42c4083f171dc57e7d17f82df19",
+  "judge/reference.cjs": "ea334748f4f48574a28fe42f4d95925d0915fee4238a439d4a2fcec45e23468e",
+  "judge/score.cjs": "5d0d9bceeb18162979c09f1b81112375b561ba8377da4b7b4cbcd0cc66f0f22d",
+  "judge/selftest.cjs": "8ce6e174ac4331ae222ddbce8507c2a11f9e829486b91a3a612a1389b093c790"
+}

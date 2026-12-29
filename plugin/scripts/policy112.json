@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "algorithmHints": true,
+  "autoYield": true,
+  "compareWindows": false,
+  "shadow": false,
+  "minimumVerified": 5,
+  "parityPercent": 95,
+  "advantagePercent": 120
+}

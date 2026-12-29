@@ -1,0 +1,5 @@
+/benchmarks/** -text
+/plugin/** -text
+/方法包/** -text
+/tests/** text eol=lf
+/tools/** text eol=lf
