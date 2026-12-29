@@ -2,6 +2,11 @@
   "name": "dsh-node-one",
   "version": "1.5.1",
   "description": "节点一代（NODE-01）角色方法与开发闭环 DeepSeek Harness 插件：方法节点自动代际备份、开发检查点与真实验证证据、独立多模型评审、写入门禁（评估→自我迭代）与打开即用自动激活。Node One role-method plugin for DeepSeek Harness: generation snapshots, dev checkpoints with real verification, independent multi-model review, a write gate and auto-activation.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/9558427691/dsh-node-one.git",
+    "directory": "plugin"
+  },
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
