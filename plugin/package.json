@@ -1,7 +1,7 @@
 {
   "name": "dsh-node-one",
-  "version": "1.5.0",
-  "description": "Node One (节点一代) role-method skill with automatic immutable generation snapshots, explicit development checkpoints, optional verification-command evidence, hash-verified restore, an independent multi-model code reviewer, a development-console dashboard, and a beginner-mentor skill with a plain-language guide tool. 1.5.0 adds auto-activation (agent/created injection + startup followup) and a write gate: direct tool writes into the method node are denied, foreign changes are quarantined, and only node_one_propose/evaluate-approved proposals self-iterate. Open-source build: plaintext payload.cjs; optional AES-256-GCM sealed payload via seal.mjs with the key kept outside the package.",
+  "version": "1.5.1",
+  "description": "节点一代（NODE-01）角色方法与开发闭环 DeepSeek Harness 插件：方法节点自动代际备份、开发检查点与真实验证证据、独立多模型评审、写入门禁（评估→自我迭代）与打开即用自动激活。Node One role-method plugin for DeepSeek Harness: generation snapshots, dev checkpoints with real verification, independent multi-model review, a write gate and auto-activation.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
