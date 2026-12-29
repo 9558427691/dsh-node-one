@@ -23,6 +23,7 @@ with tempfile.TemporaryDirectory() as temp:
     original = files(root/'plugin')
     subprocess.run(['node','src/bundle-oss.mjs'], cwd=root, check=True)
     rebuilt = files(root/'plugin')
+    print('npm verified, files and bytes:',len(published),sum(map(len,published.values())))
     print('Rebuild matches Git:',original==rebuilt)
     for name in sorted(original.keys() | published.keys() | rebuilt.keys()):
         a,b = original.get(name),published.get(name)
