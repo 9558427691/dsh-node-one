@@ -2,7 +2,7 @@
   "name": "dsh-node-one-repo",
   "private": true,
   "version": "1.12.2",
-  "description": "节点一代 · DeepSeek Harness 工程验证插件与角色方法包",
+  "description": "节点一代 · 为 DeepSeek Harness 整合内置技能、方法评审和基于工作反馈的自优化建议",
   "license": "MIT",
   "repository": {
     "type": "git",

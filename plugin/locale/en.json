@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Node One · Verification and versions",
-    "description": "Create and verify checkpoints, review changes independently and switch between trusted local versions. Open the Node One skills tab in Plugins to choose a version."
+    "title": "Node One · Integrated skills and method review",
+    "description": "Combine built-in skills, compare working methods and suggest improvements from a user-approved activity summary. Test candidate skills before adoption. Includes checkpoints, independent review and local version selection."
   }
 }

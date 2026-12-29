@@ -1,7 +1,7 @@
 {
   "name": "dsh-node-one",
   "version": "1.12.2",
-  "description": "节点一代 · Checkpoints, verification, independent review and version selection for DeepSeek Harness",
+  "description": "节点一代 · Built-in skills, method reviews and evidence-based improvement suggestions for DeepSeek Harness",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
@@ -9,7 +9,10 @@
     "methodology",
     "checkpoint",
     "code-review",
-    "snapshot"
+    "snapshot",
+    "agent-skills",
+    "method-review",
+    "self-improvement"
   ],
   "author": "张程",
   "license": "MIT",

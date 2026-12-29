@@ -1,17 +1,37 @@
 # 节点一代 · DSH 插件 1.12.2
 
-在 DeepSeek Harness 中保存项目检查点、执行验证、请求独立评审，并在本机选择已登记的插件版本。代码采用 MIT 许可。[项目主页与源码](https://github.com/9558427691/dsh-node-one) · [测试方法](https://github.com/9558427691/dsh-node-one/blob/main/docs/benchmarks.md)
+**一个插件整合内置 Skill 和工程工具，让 AI 能根据实际结果改进做法。** 你可以让它挑选已有技能、对比验收方法，或在授权后从工作台账中提出自优化建议。需要复用的做法先做对照，再交由未参与者复核。
+
+[内置技能与方法评审](https://github.com/9558427691/dsh-node-one/blob/main/docs/methods.md) · [离线演示](https://github.com/9558427691/dsh-node-one/blob/main/examples/method-review.mjs) · [版本演进](https://github.com/9558427691/dsh-node-one/blob/main/plugin/CHANGELOG.md) · [测试结果](https://github.com/9558427691/dsh-node-one/blob/main/docs/benchmarks.md)
+
+实验室已内置，只需安装 `dsh-node-one`。默认注册 13 个工具与 11 个 Skill。8 个实验室 Skill 负责规划、组织、实现、评审、反思、演进、交接和回答。其余三个分别提供节点方法、新手指导与用户主动换版。
 
 ## 安装与验证
 
 使用 Node.js 20 或更高版本。本次宿主检查使用 Windows 上的 DSH 0.4.0-rc.1。
 
-1. 从 GitHub 下载源码 ZIP 并解压到一个准备长期保留的位置。
-2. 打开 DSH 的「插件 → 添加插件 → 安装第三方插件」，填入解压后的 `plugin` 子目录的绝对路径。这一层包含 `package.json` 和 `cordis.patch.yml`。仓库顶层是开发项目。
+1. 从 [GitHub Release](https://github.com/9558427691/dsh-node-one/releases/tag/v1.12.2) 下载安装包或源码，并解压到准备长期保留的位置。
+2. 打开 DSH 的「插件 → 添加插件 → 安装第三方插件」，安装包 `.tgz` 填入解压后 `package` 目录的绝对路径，源码 ZIP 填入 `plugin` 子目录的绝对路径。这一层包含 `package.json` 和 `cordis.patch.yml`。仓库顶层是开发项目。
 3. 核对包名 `dsh-node-one` 和版本 `1.12.2`，确认安装。若已装有同名包，请先保留旧版与设置副本。按宿主提示重新加载或重启。
 4. 在「插件 → 我的」确认节点一代已启用。在会话中请助手调用 `node_one_status`，核对运行版本。此版本仅在 GitHub 发布，npm 和其他索引的版本可能不同。
 
-## 第一个检查点
+## 第一次用，先让 AI 评审一条做法
+
+> 我们一直靠“设置页显示成功”验收。请用节点一代查找相关技能和历史反例，比较“只看设置”和“到使用方核对”两种做法。先给方案，标明缺少的证据，不要直接修改规则。
+
+`node_one_lab` 是实验室入口。同一项任务可以按需组合以下操作。
+
+| 你的问题 | 可以调用的操作 | 需要留意 |
+| --- | --- | --- |
+| 已有什么能力可用？ | `route`、`catalog`、`recall` | 模型能直接处理时，可以少走步骤。 |
+| 现在的验收方法管用吗？ | `frame`、`forecast`、`observe`、`rethink` | 对任务结果和方法收益分别取证。 |
+| 别的插件有什么可借鉴？ | `radar`、`study`、`harvest` | 默认查本地索引，检索不会安装或执行外部插件。 |
+| 下次怎样减少返工？ | `weekly_check`、`weekly_decide`、`weekly_report` | 先经用户本次同意，建议包含证据、最小改动和复验指标。 |
+| 怎样让建议成为技能？ | `skill_propose`、`skill_plan`、`skill_sample`、`skill_adopt` | 预先固定基线并采样，达标后还需要独立复核。 |
+
+可先调用 `node_one_lab` 并传 `{"action":"help","topic":"skill_plan"}` 查看一次技能对照需要哪些输入。技能卡只保存操作建议，不会自动改代码。实验室正式验收需要配置 `lab.lineage` 指向真实的检查点记录目录。独立规划模式仍能做方法复盘。
+
+## 用工程工具留下证据
 
 在一个可试验的项目目录中，告诉助手以下内容，将目录和命令换成该项目实际使用的值。
 

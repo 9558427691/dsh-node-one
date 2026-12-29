@@ -1,5 +1,7 @@
 # 从源码核对 1.12.2 安装包
 
+> 核对正式发布的 `.tgz` 请使用 [v1.12.2 标签](https://github.com/9558427691/dsh-node-one/tree/v1.12.2)（提交 `7cb81f3`）下的源码和 `plugin-files.sha256`。主分支后续补充了文档和显示文案，主分支清单只对应当前源码。已发布的安装包和标签保持原样。
+
 安装包根目录是 `plugin/`。仓库顶层的 package.json 设为 private，只负责测试。插件自身的 package.json 记录 GitHub 地址和 repository.directory。发行文件均在源码树中，不需要从旧版源码生成，不需要访问 npm 注册表。
 
 | 位置 | 用途 |
