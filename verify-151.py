@@ -1,7 +1,7 @@
 """Compare npm 1.5.1 with an isolated rebuild of the original Git tree."""
 import base64, difflib, hashlib, io, pathlib, subprocess, sys, tarfile, tempfile, urllib.request, zipfile
 
-commit = 'aa1e22c08d0b420fb8bfaf108e15171aed244320'
+commit = '7096031749299f3e0985a8e078e4803af67ceede'
 url = 'https://registry.npmjs.org/dsh-node-one/-/dsh-node-one-1.5.1.tgz'
 expected = '8fvtH1id9IBCtTNok8sMkg+8VPwF9xslsxY0bE2qYeVy2PcPNaJxmppiNr96ztKvnVe8beYnbyzb3+5CT49jpw=='
 raw = pathlib.Path(sys.argv[1]).read_bytes() if len(sys.argv)>1 else urllib.request.urlopen(url, timeout=40).read()
