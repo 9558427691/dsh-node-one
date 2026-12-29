@@ -1,0 +1,17 @@
+name: Compare npm 1.5.1
+on:
+  push:
+    branches: ['audit/npm-1.5.1']
+    paths: ['verify-151.py', '.github/workflows/audit-151.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 verify-151.py
