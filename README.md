@@ -2,7 +2,7 @@
 
 **让 AI 在做事的同时，检验自己的做法。** 节点一代把角色协作、工程工具和 8 项实验室技能整合到一个 DeepSeek Harness（DSH）插件中。它帮你选择合适的技能，复查验收方法，再从实际工作记录中提出可以验证和撤回的改进建议。
 
-[安装 v1.12.2](https://github.com/9558427691/dsh-node-one/releases/tag/v1.12.2) · [使用指南](plugin/README.md) · [内置技能与方法评审](docs/methods.md) · [版本演进](plugin/CHANGELOG.md) · [对照测试](docs/benchmarks.md)
+[npm 1.12.2](https://www.npmjs.com/package/dsh-node-one/v/1.12.2) · [GitHub Release](https://github.com/9558427691/dsh-node-one/releases/tag/v1.12.2) · [使用指南](plugin/README.md) · [内置技能与方法评审](docs/methods.md) · [版本演进](plugin/CHANGELOG.md) · [对照测试](docs/benchmarks.md)
 
 ## 从一个容易误判的问题开始
 
@@ -32,7 +32,9 @@
 
 ## 直接在 DSH 里试
 
-下载 [安装包](https://github.com/9558427691/dsh-node-one/releases/download/v1.12.2/dsh-node-one-1.12.2.tgz) 并解压。在「插件 → 添加插件 → 安装第三方插件」中选择含 `cordis.patch.yml` 的 `package` 目录。使用 [源码 ZIP](https://github.com/9558427691/dsh-node-one/archive/refs/tags/v1.12.2.zip) 时选择 `plugin` 子目录。需要 Node.js 20 或更高版本。本次未发布 npm。
+使用 Node.js 20 或更高版本。可直接下载 [GitHub 安装包](https://github.com/9558427691/dsh-node-one/releases/download/v1.12.2/dsh-node-one-1.12.2.tgz)，或在空目录运行 `npm pack dsh-node-one@1.12.2` 获取相同的安装包。
+
+解压后，在 DSH「插件 → 添加插件 → 安装第三方插件」中选择含 `cordis.patch.yml` 的 `package` 目录。使用 [源码 ZIP](https://github.com/9558427691/dsh-node-one/archive/refs/tags/v1.12.2.zip) 时选择 `plugin` 子目录。加载后用 `node_one_status` 确认运行版本为 `1.12.2`。
 
 **想选合适的技能**
 

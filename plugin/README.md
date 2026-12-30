@@ -10,10 +10,10 @@
 
 使用 Node.js 20 或更高版本。本次宿主检查使用 Windows 上的 DSH 0.4.0-rc.1。
 
-1. 从 [GitHub Release](https://github.com/9558427691/dsh-node-one/releases/tag/v1.12.2) 下载安装包或源码，并解压到准备长期保留的位置。
+1. 在空目录运行 `npm pack dsh-node-one@1.12.2` 获取 [npm 安装包](https://www.npmjs.com/package/dsh-node-one/v/1.12.2)，或从 [GitHub Release](https://github.com/9558427691/dsh-node-one/releases/tag/v1.12.2) 下载安装包或源码。将文件解压到准备长期保留的位置。
 2. 打开 DSH 的「插件 → 添加插件 → 安装第三方插件」，安装包 `.tgz` 填入解压后 `package` 目录的绝对路径，源码 ZIP 填入 `plugin` 子目录的绝对路径。这一层包含 `package.json` 和 `cordis.patch.yml`。仓库顶层是开发项目。
 3. 核对包名 `dsh-node-one` 和版本 `1.12.2`，确认安装。若已装有同名包，请先保留旧版与设置副本。按宿主提示重新加载或重启。
-4. 在「插件 → 我的」确认节点一代已启用。在会话中请助手调用 `node_one_status`，核对运行版本。此版本仅在 GitHub 发布，npm 和其他索引的版本可能不同。
+4. 在「插件 → 我的」确认节点一代已启用。在会话中请助手调用 `node_one_status`，核对运行版本为 `1.12.2`。
 
 ## 第一次用，先让 AI 评审一条做法
 

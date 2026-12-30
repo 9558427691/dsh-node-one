@@ -13,6 +13,19 @@
 | `tests/` | 逻辑测试、模拟界面交互和原生宿主测试 |
 | `benchmarks/` | 两套合成题、冻结摘要与判定脚本 |
 
+## 核对 npm 与 GitHub 的发行包
+
+2026 年 12 月 30 日，[npm 1.12.2](https://www.npmjs.com/package/dsh-node-one/v/1.12.2) 发布了 [GitHub Release](https://github.com/9558427691/dsh-node-one/releases/tag/v1.12.2) 的原始安装包。对应源码为提交 [7cb81f3](https://github.com/9558427691/dsh-node-one/commit/7cb81f325b6099224b50ad294ba5955081f33b83) 的 `plugin/` 目录。包内 README 保留了 GitHub 首发时的说明。
+
+在空目录中运行以下命令，下载指定版本并计算 SHA-256。
+
+```sh
+npm pack dsh-node-one@1.12.2 --registry=https://registry.npmjs.org/ --ignore-scripts
+node -e "console.log(require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync('dsh-node-one-1.12.2.tgz')).digest('hex'))"
+```
+
+文件大小为 210,767 字节。结果应与 [SHA256SUMS.txt](https://github.com/9558427691/dsh-node-one/releases/download/v1.12.2/SHA256SUMS.txt) 中的 `f3e2d29c0215239d73f18ca2d229c98f695311d7c84daa59940d45ce6b79b85b` 一致。解压后的 46 个文件还可逐项核对 [标签清单](https://github.com/9558427691/dsh-node-one/blob/v1.12.2/plugin-files.sha256)。
+
 ## 本地检查
 
 使用 Node.js 20 或更高版本和 npm，从仓库根目录运行。不需要先安装第三方依赖。
